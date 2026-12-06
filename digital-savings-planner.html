@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Savings Planner</title>
+<style>
+:root{--bg:#F3F7F5;--card:#FFFFFF;--ink:#14201B;--mut:#5C6B64;--g:#1B5E43;--g2:#2E8B63;--soft:#E6F1EB;--red:#C92F4B;--line:#D5E2DB;--on:#FFFFFF;--hd:#1B5E43;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1512;--card:#17211C;--ink:#EAF2EE;--mut:#9DB0A7;--g:#4DB88A;--g2:#5FC79A;--soft:#1E2B25;--red:#F0627B;--line:#2A3B33;--on:#08130E;--hd:#12261D}}
+:root[data-theme="dark"]{--bg:#0E1512;--card:#17211C;--ink:#EAF2EE;--mut:#9DB0A7;--g:#4DB88A;--g2:#5FC79A;--soft:#1E2B25;--red:#F0627B;--line:#2A3B33;--on:#08130E;--hd:#12261D}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;margin:0;line-height:1.2}
+h1{font-size:1.7rem}h2{font-size:1.3rem;margin-bottom:.75rem}h3{font-size:1.05rem}
+a{color:var(--g)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);color:#fff}
+.bar{max-width:1000px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:1.15rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);display:inline-block}
+nav{display:flex;gap:.25rem;overflow-x:auto;flex:1;min-width:0}
+nav a{color:#fff;text-decoration:none;padding:.4rem .8rem;border-radius:6px;white-space:nowrap;opacity:.85}
+nav a.on{background:rgba(255,255,255,.18);opacity:1;font-weight:600}
+.who{font-size:.9rem;display:flex;gap:.6rem;align-items:center}
+main{max-width:1000px;margin:0 auto;padding:1.25rem 1rem 3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.stat{padding:.8rem 1rem;border-radius:10px;background:var(--soft)}
+.stat small{color:var(--mut);display:block}
+.stat b{font-family:Georgia,serif;font-size:1.4rem}
+.hero{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.hero .ring{flex:0 0 auto}
+.hero .txt{flex:1;min-width:200px}
+.big{font-family:Georgia,serif;font-size:2.4rem;line-height:1}
+.mut{color:var(--mut)}
+.btn{background:var(--g);color:var(--on);border:0;border-radius:8px;padding:.55rem 1rem;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--g);border:1px solid var(--g)}
+.btn.del{background:transparent;color:var(--red);border:1px solid var(--red);padding:.3rem .6rem;font-size:.85rem}
+header .btn{background:rgba(255,255,255,.16);color:#fff;padding:.3rem .7rem}
+label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:.2rem}
+input,select{width:100%;padding:.55rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+input[type=checkbox]{width:auto}
+.f{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+.err{color:var(--red);font-size:.9rem;min-height:1.2rem;margin:.4rem 0 0}
+.pill{display:inline-block;padding:.1rem .6rem;border-radius:99px;font-size:.8rem;font-weight:600}
+.pill.ok{background:var(--soft);color:var(--g)}.pill.warn{background:#F7E7B8;color:#6B4E00}.pill.bad{background:#F9D5DB;color:#8A1B30}
+.track{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:.5rem 0}
+.track i{display:block;height:100%;background:var(--g2);border-radius:99px}
+.row{display:flex;justify-content:space-between;gap:.75rem;align-items:center;flex-wrap:wrap}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);font-size:.95rem}
+.tw{overflow-x:auto}
+.inc{color:var(--g)}.exp{color:var(--red)}
+.alert{border-left:4px solid var(--red);background:var(--card);padding:.6rem .9rem;border-radius:8px;margin-bottom:.6rem;border:1px solid var(--line);border-left:4px solid var(--red)}
+.auth{max-width:420px;margin:2rem auto}
+.tabs{display:flex;gap:.5rem;margin-bottom:1rem}
+.tabs button{flex:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.55rem 1rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+#toast.show{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.chip{background:var(--soft);border-radius:99px;padding:.15rem .3rem .15rem .75rem;display:inline-flex;gap:.3rem;align-items:center;font-size:.9rem}
+.chip button{border:0;background:transparent;color:var(--red);cursor:pointer;font-size:1rem}
+@media print{header,#toast,.noprint{display:none!important}body::before{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="hd" hidden><div class="bar">
+<div class="brand"><span class="dot"></span>Digital Savings Planner</div>
+<nav id="nav"></nav>
+<div class="who"><span id="who"></span><button class="btn" data-a="logout">Log out</button></div>
+</div></header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+var K="dsp_v1",db,app=document.getElementById("app");
+function fresh(){return{users:[{u:"admin",p:"admin123",role:"admin"}],cats:{income:["Salary","Pocket money","Gift","Other"],expense:["Food","Transport","Bills","Shopping","Other"]},goals:[],tx:[],rem:{},sess:null,n:1}}
+function load(){try{db=JSON.parse(localStorage.getItem(K))}catch(e){db=null}if(!db||!db.users)db=fresh()}
+function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function rs(n){return"Rs. "+Math.round(n).toLocaleString("en-IN")}
+function td(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function D(s){return new Date(s+"T00:00:00")}
+function uid(){return db.n++}
+function me(){return db.users.filter(function(x){return x.u===db.sess})[0]}
+function mine(a){return a.filter(function(x){return x.user===db.sess})}
+function flash(m){var t=$("#toast");t.textContent=m;t.className="show";clearTimeout(flash.t);flash.t=setTimeout(function(){t.className=""},2200)}
+function saved(g){return Math.max(0,db.tx.filter(function(t){return t.goalId===g.id}).reduce(function(a,t){return a+(t.type==="income"?t.amount:-t.amount)},0))}
+function pct(g){return Math.min(100,saved(g)/g.target*100)}
+function left(g){return Math.ceil((D(g.date)-D(td()))/864e5)}
+function status(g){var p=pct(g);if(p>=100)return["Completed","ok"];if(left(g)<0)return["Overdue","bad"];var tot=D(g.date)-D(g.created),el=tot>0?(D(td())-D(g.created))/tot*100:100;return p>=el?["On Track","ok"]:["Behind","warn"]}
+function ring(p,size){var r=size/2-8,c=2*Math.PI*r;return'<svg class="ring" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="'+Math.round(p)+' percent saved"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--g2)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+c*p/100+' '+c+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-size="'+size/4.2+'" fill="var(--ink)">'+Math.round(p)+'%</text></svg>'}
+function goalCard(g,del){var s=status(g),sv=saved(g);return'<div class="card"><div class="row"><h3>'+esc(g.name)+'</h3><span class="pill '+s[1]+'">'+s[0]+'</span></div><div class="track"><i style="width:'+pct(g)+'%"></i></div><div class="row mut"><span>'+rs(sv)+' of '+rs(g.target)+' ('+Math.round(pct(g))+'%)</span><span>'+rs(Math.max(0,g.target-sv))+' remaining</span></div><div class="row mut"><span>Target date '+g.date+(left(g)>=0?' ('+left(g)+' days left)':'')+'</span>'+(del?'<button class="btn del" data-a="delgoal" data-id="'+g.id+'">Delete goal</button>':'')+'</div></div>'}
+
+var routes={dashboard:"Dashboard",goals:"My goals",transactions:"Income & expenses",reports:"Reports",reminders:"Reminders",admin:"Admin"};
+function route(){var h=location.hash.replace("#","");return routes[h]?h:"dashboard"}
+
+function authView(tab){tab=tab||"login";return'<div class="auth card"><h1>Digital Savings Planner</h1><p class="mut">Set goals, record money in and out, and see how close you are.</p><div class="tabs"><button class="btn '+(tab==="login"?"":"alt")+'" data-a="tab" data-t="login">Log in</button><button class="btn '+(tab==="reg"?"":"alt")+'" data-a="tab" data-t="reg">Create account</button></div>'+
+(tab==="login"?'<form data-f="login"><label for="lu">Username</label><input id="lu" autocomplete="username" required><label for="lp" style="margin-top:.7rem">Password</label><input id="lp" type="password" autocomplete="current-password" required><p class="err" id="er"></p><button class="btn" type="submit">Log in</button></form><p class="mut" style="font-size:.85rem">Admin demo account: admin / admin123</p>':
+'<form data-f="reg"><label for="ru">Username (3+ characters)</label><input id="ru" autocomplete="username" required><label for="rp" style="margin-top:.7rem">Password (6+ characters)</label><input id="rp" type="password" autocomplete="new-password" required><label for="rc" style="margin-top:.7rem">Confirm password</label><input id="rc" type="password" autocomplete="new-password" required><p class="err" id="er"></p><button class="btn" type="submit">Create account</button></form>')+
+'<p class="mut" style="font-size:.8rem;margin-top:1rem">This version stores data in this browser only, so use a throwaway password.</p></div>'}
+
+function dashboard(){var g=mine(db.goals),t=mine(db.tx),inc=0,exp=0;t.forEach(function(x){if(x.type==="income")inc+=x.amount;else exp+=x.amount});
+var al=alerts(),h='<h1>Hello, '+esc(db.sess)+'</h1><p class="mut">Here is where your savings stand today.</p>';
+al.forEach(function(a){h+='<div class="alert">'+a+'</div>'});
+if(!g.length)return h+'<div class="card"><h2>Start with a goal</h2><p>Name something you are saving for, set a target amount and a date, and the planner tracks the rest.</p><a class="btn" style="text-decoration:none;display:inline-block" href="#goals">Create your first goal</a></div>';
+var f=g.slice().sort(function(a,b){return D(a.date)-D(b.date)}).filter(function(x){return pct(x)<100})[0]||g[0],s=status(f);
+h+='<div class="card hero">'+ring(pct(f),150)+'<div class="txt"><h2>'+esc(f.name)+'</h2><div class="big">'+rs(saved(f))+'</div><p class="mut" style="margin:.3rem 0">of '+rs(f.target)+' by '+f.date+'. '+rs(Math.max(0,f.target-saved(f)))+' to go.</p><span class="pill '+s[1]+'">'+s[0]+'</span></div></div>';
+h+='<div class="grid" style="margin-bottom:1rem"><div class="stat"><small>Total income</small><b class="inc">'+rs(inc)+'</b></div><div class="stat"><small>Total expenses</small><b class="exp">'+rs(exp)+'</b></div><div class="stat"><small>Balance</small><b>'+rs(inc-exp)+'</b></div></div><h2>All goals</h2>';
+g.forEach(function(x){h+=goalCard(x)});return h}
+
+function alerts(){var out=[];mine(db.goals).forEach(function(g){var r=db.rem[g.id],dl=left(g);if(pct(g)>=100)return;if(dl<0)out.push("<b>"+esc(g.name)+"</b> passed its target date and is at "+Math.round(pct(g))+"%.");else if(r&&r.on&&dl<=r.days)out.push("Reminder: <b>"+esc(g.name)+"</b> is due in "+dl+" day"+(dl===1?"":"s")+" and you have saved "+Math.round(pct(g))+"%.")});return out}
+
+function goals(){var h='<h1>My goals</h1><div class="card" style="margin-top:1rem"><h2>New goal</h2><form data-f="goal"><div class="f"><div><label for="gn">Goal name</label><input id="gn" placeholder="Laptop" required></div><div><label for="gt">Target amount (Rs.)</label><input id="gt" type="number" min="1" step="1" required></div><div><label for="gd">Target date</label><input id="gd" type="date" min="'+td()+'" required></div><button class="btn" type="submit">Save goal</button></div><p class="err" id="er"></p></form></div>',g=mine(db.goals);
+if(!g.length)h+='<p class="mut">No goals yet. Add one above.</p>';g.forEach(function(x){h+=goalCard(x,1)});return h}
+
+function opts(a,sel){return a.map(function(c){return'<option'+(c===sel?' selected':'')+'>'+esc(c)+'</option>'}).join("")}
+function transactions(){var g=mine(db.goals),t=mine(db.tx).slice().sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:b.id-a.id});
+var h='<h1>Income &amp; expenses</h1><div class="card" style="margin-top:1rem"><h2>Add a transaction</h2><form data-f="tx"><div class="f"><div><label for="tt">Type</label><select id="tt"><option value="income">Income</option><option value="expense">Expense</option></select></div><div><label for="ta">Amount (Rs.)</label><input id="ta" type="number" step="0.01" min="0"></div><div><label for="tc">Category</label><select id="tc">'+opts(db.cats.income)+'</select></div><div><label for="tg">Goal (optional)</label><select id="tg"><option value="">No goal</option>'+g.map(function(x){return'<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join("")+'</select></div><div><label for="tdt">Date</label><input id="tdt" type="date" value="'+td()+'"></div><button class="btn" type="submit">Add transaction</button></div><p class="err" id="er"></p></form><p class="mut" style="font-size:.9rem">Income linked to a goal raises its saved amount. An expense linked to a goal lowers it.</p></div>';
+if(!t.length)return h+'<p class="mut">No transactions yet.</p>';
+h+='<div class="card tw"><table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Goal</th><th>Amount</th><th></th></tr></thead><tbody>';
+t.forEach(function(x){var gl=db.goals.filter(function(q){return q.id===x.goalId})[0];h+='<tr><td>'+x.date+'</td><td>'+x.type+'</td><td>'+esc(x.cat)+'</td><td>'+(gl?esc(gl.name):"-")+'</td><td class="'+(x.type==="income"?"inc":"exp")+'">'+(x.type==="income"?"+":"-")+rs(x.amount)+'</td><td><button class="btn del" data-a="deltx" data-id="'+x.id+'">Delete</button></td></tr>'});
+return h+'</tbody></table></div>'}
+
+function reports(){var t=mine(db.tx),g=mine(db.goals),m=[],now=new Date(),i;
+for(i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");m.push({k:k,l:d.toLocaleString("en",{month:"short"}),i:0,e:0})}
+t.forEach(function(x){m.forEach(function(b){if(x.date.slice(0,7)===b.k){if(x.type==="income")b.i+=x.amount;else b.e+=x.amount}})});
+var mx=Math.max(1,Math.max.apply(null,m.map(function(b){return Math.max(b.i,b.e)}))),svg='<svg viewBox="0 0 600 230" width="100%" role="img" aria-label="Income and expenses for the last six months">';
+m.forEach(function(b,j){var x=20+j*95,hi=b.i/mx*160,he=b.e/mx*160;svg+='<rect x="'+x+'" y="'+(180-hi)+'" width="34" height="'+hi+'" rx="3" fill="var(--g2)"/><rect x="'+(x+38)+'" y="'+(180-he)+'" width="34" height="'+he+'" rx="3" fill="var(--red)"/><text x="'+(x+36)+'" y="205" text-anchor="middle" font-size="14" fill="var(--mut)">'+b.l+'</text>'});
+svg+='</svg>';
+var cat={},tot=0;t.filter(function(x){return x.type==="expense"}).forEach(function(x){cat[x.cat]=(cat[x.cat]||0)+x.amount;tot+=x.amount});
+var h='<div class="row"><h1>Reports</h1><button class="btn alt noprint" data-a="print">Print or save as PDF</button></div><div class="card" style="margin-top:1rem"><h2>Last six months</h2>'+svg+'<p class="mut" style="margin:0"><span class="inc">Green</span> is income, <span class="exp">red</span> is expenses.</p></div><div class="card"><h2>Where the money goes</h2>';
+var ks=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]});
+if(!ks.length)h+='<p class="mut">Add expenses to see a breakdown.</p>';
+ks.forEach(function(k){h+='<div class="row"><span>'+esc(k)+'</span><span>'+rs(cat[k])+' ('+Math.round(cat[k]/tot*100)+'%)</span></div><div class="track"><i style="width:'+cat[k]/tot*100+'%;background:var(--red)"></i></div>'});
+h+='</div><div class="card tw"><h2>Goal progress</h2>';
+if(!g.length)h+='<p class="mut">No goals yet.</p>';else{h+='<table class="tbl"><thead><tr><th>Goal</th><th>Target</th><th>Saved</th><th>Remaining</th><th>Progress</th><th>Status</th></tr></thead><tbody>';g.forEach(function(x){var s=status(x);h+='<tr><td>'+esc(x.name)+'</td><td>'+rs(x.target)+'</td><td>'+rs(saved(x))+'</td><td>'+rs(Math.max(0,x.target-saved(x)))+'</td><td>'+Math.round(pct(x))+'%</td><td><span class="pill '+s[1]+'">'+s[0]+'</span></td></tr>'});h+='</tbody></table>'}
+return h+'</div>'}
+
+function reminders(){var g=mine(db.goals),h='<h1>Reminders</h1><p class="mut">Turn on a reminder and the dashboard warns you as the goal date gets close. Email and text reminders need a server, so they are not part of this browser-only version.</p>';
+if(!g.length)return h+'<p>Create a goal first.</p>';
+g.forEach(function(x){var r=db.rem[x.id]||{on:false,days:7};h+='<div class="card row"><div><h3>'+esc(x.name)+'</h3><span class="mut">Due '+x.date+'</span></div><div class="row"><label style="margin:0;display:flex;gap:.4rem;align-items:center"><input type="checkbox" data-a="remon" data-id="'+x.id+'"'+(r.on?" checked":"")+'> Remind me</label><label style="margin:0;display:flex;gap:.4rem;align-items:center">days before <input type="number" min="1" max="365" value="'+r.days+'" style="width:5rem" data-a="remdays" data-id="'+x.id+'"></label></div></div>'});return h}
+
+function admin(){if(!me()||me().role!=="admin")return'<div class="card"><h2>Access denied</h2><p>This page is for administrators only. Go back to your <a href="#dashboard">dashboard</a>.</p></div>';
+var h='<h1>Administration</h1><div class="grid" style="margin:1rem 0"><div class="stat"><small>Users</small><b>'+db.users.length+'</b></div><div class="stat"><small>Goals</small><b>'+db.goals.length+'</b></div><div class="stat"><small>Transactions</small><b>'+db.tx.length+'</b></div></div><div class="card tw"><h2>Manage users</h2><table class="tbl"><thead><tr><th>Username</th><th>Role</th><th>Goals</th><th></th></tr></thead><tbody>';
+db.users.forEach(function(u){h+='<tr><td>'+esc(u.u)+'</td><td>'+u.role+'</td><td>'+db.goals.filter(function(g){return g.user===u.u}).length+'</td><td>'+(u.u==="admin"?"":'<button class="btn del" data-a="deluser" data-u="'+esc(u.u)+'">Remove</button>')+'</td></tr>'});
+h+='</tbody></table></div>';
+["income","expense"].forEach(function(k){h+='<div class="card"><h2>'+(k==="income"?"Income":"Expense")+' categories</h2><div class="chips">'+db.cats[k].map(function(c){return'<span class="chip">'+esc(c)+'<button aria-label="Remove '+esc(c)+'" data-a="delcat" data-k="'+k+'" data-c="'+esc(c)+'">&times;</button></span>'}).join("")+'</div><form data-f="cat" data-k="'+k+'" class="row" style="justify-content:flex-start"><input style="max-width:240px" placeholder="New category" required><button class="btn" type="submit">Add category</button></form></div>'});
+return h}
+
+var views={dashboard:dashboard,goals:goals,transactions:transactions,reports:reports,reminders:reminders,admin:admin};
+function render(tab){
+if(!db.sess){$("#hd").hidden=true;app.innerHTML=authView(tab);return}
+$("#hd").hidden=false;$("#who").textContent=db.sess+(me().role==="admin"?" (admin)":"");
+var r=route(),nv="";Object.keys(routes).forEach(function(k){if(k==="admin"&&me().role!=="admin")return;nv+='<a href="#'+k+'"'+(k===r?' class="on" aria-current="page"':"")+'>'+routes[k]+'</a>'});
+$("#nav").innerHTML=nv;app.innerHTML=views[r]()}
+
+document.addEventListener("submit",function(e){var f=e.target.getAttribute("data-f");if(!f)return;e.preventDefault();var er=function(m){var n=$("#er");if(n)n.textContent=m};
+if(f==="login"){var u=$("#lu").value.trim(),p=$("#lp").value,x=db.users.filter(function(q){return q.u===u&&q.p===p})[0];if(!x)return er("Invalid username or password. Check both and try again.");db.sess=u;save();location.hash="#dashboard";render()}
+else if(f==="reg"){var u=$("#ru").value.trim(),p=$("#rp").value;if(u.length<3)return er("Username needs at least 3 characters.");if(p.length<6)return er("Password needs at least 6 characters.");if(p!==$("#rc").value)return er("The two passwords do not match.");if(db.users.some(function(q){return q.u.toLowerCase()===u.toLowerCase()}))return er("That username is taken. Pick another.");db.users.push({u:u,p:p,role:"user"});db.sess=u;save();location.hash="#dashboard";render()}
+else if(f==="goal"){var n=$("#gn").value.trim(),t=parseFloat($("#gt").value),d=$("#gd").value;if(!n)return er("Enter a goal name.");if(!(t>0))return er("Enter a target amount greater than zero.");if(!d||d<td())return er("Pick a target date that is today or later.");db.goals.push({id:uid(),user:db.sess,name:n,target:t,date:d,created:td()});save();render();flash("Goal saved")}
+else if(f==="tx"){var a=parseFloat($("#ta").value),d=$("#tdt").value;if(!(a>0))return er("Enter an amount greater than zero.");if(!d)return er("Pick a date.");var gv=$("#tg").value;db.tx.push({id:uid(),user:db.sess,type:$("#tt").value,amount:a,cat:$("#tc").value,goalId:gv?+gv:null,date:d});save();render();flash("Transaction added")}
+else if(f==="cat"){var k=e.target.getAttribute("data-k"),v=e.target.querySelector("input").value.trim();if(v&&db.cats[k].indexOf(v)<0){db.cats[k].push(v);save();render();flash("Category added")}}});
+
+document.addEventListener("change",function(e){var a=e.target.getAttribute("data-a");
+if(e.target.id==="tt"){$("#tc").innerHTML=opts(db.cats[e.target.value])}
+else if(a==="remon"||a==="remdays"){var id=e.target.getAttribute("data-id"),r=db.rem[id]||(db.rem[id]={on:false,days:7});if(a==="remon")r.on=e.target.checked;else r.days=Math.max(1,parseInt(e.target.value,10)||7);save();flash("Reminder updated")}});
+
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT")return;var a=b.getAttribute("data-a"),id=+b.getAttribute("data-id");
+if(a==="tab")render(b.getAttribute("data-t"));
+else if(a==="logout"){db.sess=null;save();render()}
+else if(a==="print")window.print();
+else if(a==="delgoal"&&confirm("Delete this goal and its linked transactions?")){db.goals=db.goals.filter(function(g){return g.id!==id});db.tx=db.tx.filter(function(t){return t.goalId!==id});delete db.rem[id];save();render();flash("Goal deleted")}
+else if(a==="deltx"){db.tx=db.tx.filter(function(t){return t.id!==id});save();render();flash("Transaction deleted")}
+else if(a==="deluser"){var u=b.getAttribute("data-u");if(confirm("Remove "+u+" and all of their data?")){var ids=db.goals.filter(function(g){return g.user===u}).map(function(g){return g.id});db.users=db.users.filter(function(x){return x.u!==u});db.goals=db.goals.filter(function(g){return g.user!==u});db.tx=db.tx.filter(function(t){return t.user!==u});ids.forEach(function(i){delete db.rem[i]});save();render();flash("User removed")}}
+else if(a==="delcat"){var k=b.getAttribute("data-k"),c=b.getAttribute("data-c");if(db.cats[k].length>1){db.cats[k]=db.cats[k].filter(function(x){return x!==c});save();render()}else flash("Keep at least one category")}});
+
+window.addEventListener("hashchange",function(){render()});
+load();render();
+})();
+</script>
+</body>
+</html>
